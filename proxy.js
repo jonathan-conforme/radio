@@ -5,7 +5,6 @@ const PORT = process.env.PORT || 3000;
 const SHOUTCAST_HOST = "109.169.23.84";
 const SHOUTCAST_PORT = 8836;
 
-// Lista de navegadores escuchando en este momento
 const listeners = new Set();
 let upstreamClient = null;
 let isConnecting = false;
@@ -47,7 +46,7 @@ function connectUpstream() {
 
     if (audioChunk.length > 0) {
       for (const res of listeners) {
-        if (!res.writableEnded) {
+        if (!res.writableEnded && !res.writableNeedDrain) {
           res.write(audioChunk);
         }
       }
@@ -79,9 +78,11 @@ http.createServer((req, res) => {
     return res.end();
   }
 
-  // Ruta rápida de estado para monitoreo
   if (req.url === "/status") {
-    res.writeHead(200, { "Content-Type": "application/json" });
+    res.writeHead(200, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-cache, no-store",
+    });
     return res.end(JSON.stringify({
       status: "online",
       oyentes_activos: listeners.size,
@@ -95,6 +96,8 @@ http.createServer((req, res) => {
     "Connection": "keep-alive",
     "Access-Control-Allow-Origin": "*",
   });
+  // Envía las cabeceras al instante para que el navegador no aborte la espera
+  res.flushHeaders();
 
   if (idleTimer) {
     clearTimeout(idleTimer);
@@ -104,10 +107,9 @@ http.createServer((req, res) => {
   listeners.add(res);
   connectUpstream();
 
-  req.on("close", () => {
+  res.on("close", () => {
     listeners.delete(res);
     if (listeners.size === 0 && upstreamClient) {
-      // Espera 10s antes de desconectar por si el oyente solo recargó la página
       idleTimer = setTimeout(() => {
         if (listeners.size === 0 && upstreamClient) {
           console.log("[Upstream] Sin oyentes, cerrando conexión de ahorro.");

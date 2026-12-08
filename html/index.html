@@ -1,98 +1,93 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Pedro Carbo Decide Radio Ecuador</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
 
-  <body class="bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white min-h-screen flex items-center justify-center">
-    <div class="w-full max-w-md text-center px-6">
-      <!-- LOGO -->
-      <h1 class="text-4xl font-extrabold mb-2 tracking-tight">
-        <span class="text-[#2AA4D9]">Pedro Carbo Decide</span>
-        <span class="text-[#075985] block text-2xl mt-1">RADIO ECUADOR</span>
-      </h1>
+<head>
+  <meta charset="UTF-8" />
+  <title>Pedro Carbo Decide Radio Ecuador</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
 
-      <p class="text-gray-300 mb-8">Noticias · Música · Comunidad</p>
+<body
+  class="bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md text-center px-6">
+    <!-- LOGO -->
+    <h1 class="text-4xl font-extrabold mb-2 tracking-tight">
+      <span class="text-[#2AA4D9]">Pedro Carbo Decide</span>
+      <span class="text-[#075985] block text-2xl mt-1">RADIO ECUADOR</span>
+    </h1>
 
-      <!-- PLAYER CARD -->
-      <div class="bg-gray-900 rounded-2xl p-6 shadow-xl w-full max-w-md border border-gray-700">
-        <div class="flex items-center justify-center gap-2 mb-4">
-          <span class="relative flex h-3 w-3">
-            <span id="livePing" class="hidden absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 animate-ping"></span>
-            <span id="liveDot" class="relative inline-flex rounded-full h-3 w-3 bg-gray-500"></span>
-          </span>
-          <span id="liveText" class="text-gray-400 text-xs font-bold tracking-widest">LISTO PARA REPRODUCIR</span>
-        </div>
+    <p class="text-gray-300 mb-8">Noticias · Música · Comunidad</p>
 
-        <h2 class="text-xl font-bold mb-2">Pedro Carbo Decide Radio Ecuador</h2>
-        <p class="text-gray-300 text-sm mb-5">
-          Noticias, deportes, música y las voces de nuestras comunidades.
-        </p>
+    <!-- PLAYER CARD -->
+    <div class="bg-gray-900 rounded-2xl p-6 shadow-xl w-full max-w-md border border-gray-700">
+      <div class="flex items-center justify-center gap-2 mb-4">
+        <span class="relative flex h-3 w-3">
+          <span id="livePing"
+            class="hidden absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 animate-ping"></span>
+          <span id="liveDot" class="relative inline-flex rounded-full h-3 w-3 bg-gray-500"></span>
+        </span>
+        <span id="liveText" class="text-gray-400 text-xs font-bold tracking-widest">LISTO PARA REPRODUCIR</span>
+      </div>
 
-        <audio id="radioStream" preload="none">
-  <source src="https://radio-pedro-carbo-stream.onrender.com" type="audio/mpeg" />
-</audio>
+      <h2 class="text-xl font-bold mb-2">Pedro Carbo Decide Radio Ecuador</h2>
+      <p class="text-gray-300 text-sm mb-5">
+        Noticias, deportes, música y las voces de nuestras comunidades.
+      </p>
 
-        <button
-          type="button"
-          onclick="toggleRadio()"
-          class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2AA4D9] px-6 py-4 font-bold text-white shadow-lg shadow-[#2AA4D9]/30 transition hover:scale-[1.02] hover:bg-[#168fc5] active:scale-[0.98]"
-        >
-          <svg id="playIcon" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
-          </svg>
-          <span id="btnLabel">ESCUCHAR EN VIVO</span>
-        </button>
+      <audio id="radioStream" preload="none">
+        <source src="https://radio-rhlk.onrender.com" type="audio/mpeg" />
+      </audio>
 
-        <div class="mt-4 flex items-center justify-center gap-3">
-          <span class="text-xs text-gray-400">Volumen</span>
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value="1"
-            oninput="document.getElementById('radioStream').volume = this.value"
-            class="w-32 accent-[#2AA4D9] cursor-pointer"
-          />
-        </div>
+      <button type="button" onclick="toggleRadio()"
+        class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2AA4D9] px-6 py-4 font-bold text-white shadow-lg shadow-[#2AA4D9]/30 transition hover:scale-[1.02] hover:bg-[#168fc5] active:scale-[0.98]">
+        <svg id="playIcon" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+        </svg>
+        <span id="btnLabel">ESCUCHAR EN VIVO</span>
+      </button>
+
+      <div class="mt-4 flex items-center justify-center gap-3">
+        <span class="text-xs text-gray-400">Volumen</span>
+        <input type="range" min="0" max="1" step="0.05" value="1"
+          oninput="document.getElementById('radioStream').volume = this.value"
+          class="w-32 accent-[#2AA4D9] cursor-pointer" />
       </div>
     </div>
+  </div>
 
-    <script>
-      const audio = document.getElementById('radioStream');
-      const btnLabel = document.getElementById('btnLabel');
-      const playIcon = document.getElementById('playIcon');
-      const liveDot = document.getElementById('liveDot');
-      const livePing = document.getElementById('livePing');
-      const liveText = document.getElementById('liveText');
+  <script>
+    const audio = document.getElementById('radioStream');
+    const btnLabel = document.getElementById('btnLabel');
+    const playIcon = document.getElementById('playIcon');
+    const liveDot = document.getElementById('liveDot');
+    const livePing = document.getElementById('livePing');
+    const liveText = document.getElementById('liveText');
 
-      function toggleRadio() {
-        if (audio.paused) {
-          audio.load();
-          audio.play().then(() => {
-            btnLabel.textContent = 'PAUSAR RADIO';
-            playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
-            liveDot.classList.replace('bg-gray-500', 'bg-red-500');
-            livePing.classList.remove('hidden');
-            liveText.textContent = 'SONANDO EN VIVO';
-            liveText.classList.replace('text-gray-400', 'text-red-400');
-          }).catch(() => {
-            alert('Verifica que Mixxx esté transmitiendo en vivo en este momento.');
-          });
-        } else {
-          audio.pause();
-          btnLabel.textContent = 'ESCUCHAR EN VIVO';
-          playIcon.innerHTML = '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>';
-          liveDot.classList.replace('bg-red-500', 'bg-gray-500');
-          livePing.classList.add('hidden');
-          liveText.textContent = 'EN PAUSA';
-          liveText.classList.replace('text-red-400', 'text-gray-400');
-        }
+    function toggleRadio() {
+      if (audio.paused) {
+        audio.load();
+        audio.play().then(() => {
+          btnLabel.textContent = 'PAUSAR RADIO';
+          playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+          liveDot.classList.replace('bg-gray-500', 'bg-red-500');
+          livePing.classList.remove('hidden');
+          liveText.textContent = 'SONANDO EN VIVO';
+          liveText.classList.replace('text-gray-400', 'text-red-400');
+        }).catch(() => {
+          alert('Verifica que Mixxx esté transmitiendo en vivo en este momento.');
+        });
+      } else {
+        audio.pause();
+        btnLabel.textContent = 'ESCUCHAR EN VIVO';
+        playIcon.innerHTML = '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>';
+        liveDot.classList.replace('bg-red-500', 'bg-gray-500');
+        livePing.classList.add('hidden');
+        liveText.textContent = 'EN PAUSA';
+        liveText.classList.replace('text-red-400', 'text-gray-400');
       }
-    </script>
-  </body>
+    }
+  </script>
+</body>
+
 </html>

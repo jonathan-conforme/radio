@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Guayaco FM</title>
+    <title>Pedro Carbo Decide Radio Ecuador</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Tailwind CDN -->
@@ -14,16 +14,16 @@
   >
     <div class="w-full max-w-md text-center px-6">
       <!-- LOGO -->
-      <h1 class="text-5xl font-extrabold mb-2 tracking-tight">
-        <span class="text-[#2AA4D9]">Pelotas al Aire</span>
-        <span class="text-[#075985]">FM</span>
+      <h1 class="text-4xl font-extrabold mb-2 tracking-tight">
+        <span class="text-[#2AA4D9]">Pedro Carbo Decide</span>
+        <span class="text-[#075985] block text-2xl mt-1">RADIO ECUADOR</span>
       </h1>
 
       <p
         class="text-gray-300 mb-8 flex items-center justify-center gap-3 flex-wrap text-center"
       >
         <span class="flex items-center gap-1">
-          Humor
+          Noticias
           <!-- icono -->
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -60,7 +60,7 @@
         <span>·</span>
 
         <span class="flex items-center gap-1">
-          Cero vergüenza
+          Comunidad
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="1em"
@@ -88,58 +88,34 @@
         </span>
       </p>
       <!-- PLAYER CARD -->
-    <div class="bg-gray-900 rounded-2xl p-6 shadow-xl w-full max-w-md">
-  <audio id="radio" crossorigin="anonymous" preload="none">
-    <source src="http://uk14freenew.listen2myradio.com:30104/;?type=http&nocache=6" type="audio/mpeg" />
-  </audio>
-
-  <div class="bg-white rounded-full flex items-center gap-3 px-4 py-3 shadow-lg">
-    
-    <button
-      id="playBtn"
-      aria-label="Reproducir radio"
-      class="w-12 h-12 shrink-0 rounded-full bg-[#2AA4D9] text-white flex items-center justify-center shadow-xl shadow-[#2AA4D9]/40 hover:scale-105 active:scale-95 transition-all duration-200 animate-pulse"
-    >
-      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-      </svg>
-    </button>
-
-    <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden min-w-[30px]">
-      <div id="liveBar" class="h-full bg-[#075985] w-0 transition-all duration-500"></div>
-    </div>
-
-    <div class="group flex items-center border-l border-gray-200 pl-2 cursor-pointer">
-      <div class="p-1 text-gray-400 group-hover:text-[#2AA4D9] transition-colors">
-        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-      </div>
-      
-      <div class="overflow-hidden w-0 opacity-0 group-hover:w-16 group-hover:opacity-100 focus-within:w-16 focus-within:opacity-100 transition-all duration-300 ease-out flex items-center">
-        <input 
-          id="volumeSlider" 
-          type="range" 
-          min="0" max="1" step="0.01" value="0.8" 
-          class="w-14 ml-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#2AA4D9]"
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-xl w-full max-w-md border border-gray-700">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <span class="relative flex h-3 w-3">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 animate-ping"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+          </span>
+          <span class="text-red-400 text-xs font-bold tracking-widest">RADIO EN VIVO</span>
+        </div>
+        <h2 class="text-xl font-bold mb-2">Pedro Carbo Decide Radio Ecuador</h2>
+        <p class="text-gray-300 text-sm mb-5">
+          Noticias, deportes, música y las voces de nuestras comunidades. Escucha nuestra señal en la página oficial de la emisora.
+        </p>
+        <a
+          href="http://pedrocarbodecide.radio12345.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escuchar Pedro Carbo Decide Radio en vivo"
+          class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2AA4D9] px-6 py-4 font-bold text-white shadow-lg shadow-[#2AA4D9]/30 transition hover:scale-[1.02] hover:bg-[#168fc5] active:scale-[0.98]"
         >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
+          </svg>
+          ESCUCHAR EN VIVO
+        </a>
+        <p class="text-xs text-gray-400 mt-4 text-center">
+          Se abrirá el reproductor oficial de Listen2MyRadio.
+        </p>
       </div>
-    </div>
-
-    <div id="statusText" class="flex items-center gap-1.5 text-red-500 text-xs font-bold shrink-0 ml-1">
-      <span id="statusLabel">LIVE</span>
-      <span class="relative flex h-2.5 w-2.5">
-        <span id="livePing" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-        <span id="liveDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
-      </span>
-    </div>
-  </div>
-
-  <p class="text-xs text-gray-400 mt-4 text-center">
-    Si desafinamos, es parte del show
-  </p>
-</div>
       <!-- SOCIALS -->
       <div class="flex justify-center gap-6 mt-8 text-sm text-gray-300">
         <a
@@ -272,81 +248,6 @@
       </div>
     </div>
 
-<script>
-  const playBtn = document.getElementById("playBtn");
-  const liveBar = document.getElementById("liveBar");
-  const livePing = document.getElementById("livePing");
-  const radio = document.getElementById("radio"); 
-  
-  // ¡NUEVO!: Capturamos el slider de volumen
-  const volumeSlider = document.getElementById("volumeSlider");
 
-  let playing = false;
-  let barInterval = null;
-
-  // Ajustamos el volumen inicial del audio al valor del slider (80%)
-  radio.volume = volumeSlider.value;
-
-  // ¡NUEVO!: Escuchamos cuando el usuario mueve el slider
-  volumeSlider.addEventListener("input", (e) => {
-    radio.volume = e.target.value;
-  });
-
-  const playIcon = `
-    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-    </svg>
-  `;
-
-  const pauseIcon = `
-    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-    </svg>
-  `;
-
-  function startLiveBar() {
-    liveBar.style.width = "100%";
-    barInterval = setInterval(() => {
-      liveBar.style.width = "0%";
-      setTimeout(() => {
-        liveBar.style.width = "100%";
-      }, 300);
-    }, 1500);
-  }
-
-  function stopLiveBar() {
-    clearInterval(barInterval);
-    liveBar.style.width = "0%";
-  }
-
-  playBtn.addEventListener("click", () => {
-    if (!playing) {
-      playBtn.classList.add("opacity-70");
-
-      radio.play().then(() => {
-        setTimeout(() => {
-          playBtn.innerHTML = pauseIcon;
-          playBtn.classList.remove("animate-pulse", "opacity-70");
-          if(livePing) livePing.classList.remove("hidden");
-          startLiveBar();
-          playing = true;
-        }, 400); 
-      }).catch((error) => {
-        playBtn.classList.remove("opacity-70");
-        console.error("Error al conectar con la radio:", error);
-        alert("El servidor de radio bloqueó la conexión. Revisa la consola F12.");
-      });
-
-    } else {
-      radio.pause();
-      playBtn.innerHTML = playIcon;
-      playBtn.classList.add("animate-pulse");
-      if(livePing) livePing.classList.add("hidden");
-      stopLiveBar();
-      playing = false;
-    }
-  });
-</script>
   </body>
 </html>

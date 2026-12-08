@@ -1,4 +1,5 @@
 const http = require("http");
+const net = require("net");
 
 const PORT = process.env.PORT || 3000;
 
@@ -11,44 +12,50 @@ http.createServer((req, res) => {
     return res.end();
   }
 
-  const proxyReq = http.request(
-    {
-      hostname: "109.169.23.84",
-      port: 8836,
-      path: "/;",
-      method: "GET",
-      timeout: 8000,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Referer": "http://pedrocarbodecide.radio12345.com/",
-        "Icy-MetaData": "0",
-      },
-    },
-    (proxyRes) => {
-      console.log("Respuesta Shoutcast:", proxyRes.statusCode, proxyRes.headers);
-      res.writeHead(200, {
-        "Content-Type": "audio/mpeg",
-        "Cache-Control": "no-cache, no-store",
-        "Access-Control-Allow-Origin": "*",
-      });
-      proxyRes.pipe(res);
+  const client = net.connect(8836, "109.169.23.84", () => {
+    client.write(
+      "GET /; HTTP/1.0\r\n" +
+      "Host: 109.169.23.84:8836\r\n" +
+      "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n" +
+      "Referer: http://pedrocarbodecide.radio12345.com/\r\n" +
+      "Icy-MetaData: 0\r\n\r\n"
+    );
+  });
+
+  let headersStripped = false;
+  let buffer = Buffer.alloc(0);
+
+  client.on("data", (chunk) => {
+    if (!headersStripped) {
+      buffer = Buffer.concat([buffer, chunk]);
+      const headerEnd = buffer.indexOf("\r\n\r\n");
+      if (headerEnd !== -1) {
+        headersStripped = true;
+        res.writeHead(200, {
+          "Content-Type": "audio/mpeg",
+          "Cache-Control": "no-cache, no-store",
+          "Access-Control-Allow-Origin": "*",
+        });
+        const audioData = buffer.subarray(headerEnd + 4);
+        if (audioData.length > 0) res.write(audioData);
+        buffer = null;
+      }
+    } else {
+      res.write(chunk);
     }
-  );
-
-  proxyReq.on("timeout", () => {
-    proxyReq.destroy();
-    console.error("Timeout conectando a 109.169.23.84:8836");
-    res.writeHead(504, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Timeout: Listen2MyRadio bloqueó o no respondió a la IP de Render");
   });
 
-  proxyReq.on("error", (err) => {
-    console.error("Error de red Shoutcast:", err.code, err.message);
-    res.writeHead(502, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end(`Error de red (${err.code}): ${err.message}`);
+  client.on("end", () => res.end());
+  client.on("error", (err) => {
+    if (!res.headersSent) {
+      res.writeHead(502, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Error TCP: " + err.message);
+    } else {
+      res.end();
+    }
   });
 
-  proxyReq.end();
+  req.on("close", () => client.destroy());
 }).listen(PORT, () => {
-  console.log(`Proxy HTTPS de radio activo en puerto ${PORT}`);
+  console.log(`Túnel TCP de radio activo en puerto ${PORT}`);
 });

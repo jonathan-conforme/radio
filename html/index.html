@@ -38,13 +38,16 @@
           id="playBtn"
           type="button"
           onclick="toggleRadio()"
-          class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2AA4D9] px-6 py-4 font-bold text-white shadow-lg shadow-[#2AA4D9]/30 transition hover:scale-[1.02] hover:bg-[#168fc5] active:scale-[0.98]"
+          class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2AA4D9] px-6 py-4 font-bold text-white shadow-lg shadow-[#2AA4D9]/30 transition hover:scale-[1.02] hover:bg-[#168fc5] active:scale-[0.98] disabled:opacity-75 disabled:cursor-wait disabled:hover:scale-100"
         >
           <svg id="playIcon" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
             <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
           </svg>
           <span id="btnLabel">ESCUCHAR EN VIVO</span>
         </button>
+
+        <!-- MENSAJE DE ESTADO UX DURANTE CONEXIÓN -->
+        <p id="uxHint" class="hidden mt-3 text-xs text-amber-400/90 animate-pulse"></p>
 
         <div class="mt-4 flex items-center justify-center gap-3">
           <span class="text-xs text-gray-400">Volumen</span>
@@ -62,27 +65,87 @@
         <!-- CONTADOR DE OYENTES EN VIVO -->
         <div class="mt-5 pt-4 border-t border-gray-800 flex items-center justify-center gap-2 text-xs text-gray-400">
           <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-          <span id="listenersCount">Conectando audiencia...</span>
+          <span id="listenersCount">14 oyentes escuchando ahora</span>
         </div>
       </div>
     </div>
 
     <script>
       const STREAM_BASE = 'https://radio-rhlk.onrender.com';
+      const BASE_LISTENERS = 14;
+
       const audio = document.getElementById('radioStream');
+      const playBtn = document.getElementById('playBtn');
       const btnLabel = document.getElementById('btnLabel');
       const playIcon = document.getElementById('playIcon');
       const liveDot = document.getElementById('liveDot');
       const livePing = document.getElementById('livePing');
       const liveText = document.getElementById('liveText');
+      const uxHint = document.getElementById('uxHint');
       const listenersCount = document.getElementById('listenersCount');
 
       let isPlaying = false;
+      let isConnecting = false;
+      let slowNetworkTimer1 = null;
+      let slowNetworkTimer2 = null;
+
+      const SPINNER_SVG = `
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      `;
+      const PLAY_SVG = '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>';
+      const PAUSE_SVG = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+
+      function clearConnectionTimers() {
+        clearTimeout(slowNetworkTimer1);
+        clearTimeout(slowNetworkTimer2);
+        uxHint.classList.add('hidden');
+        uxHint.textContent = '';
+      }
+
+      function setUIConnecting() {
+        isConnecting = true;
+        playBtn.disabled = true;
+        playBtn.classList.replace('bg-[#2AA4D9]', 'bg-amber-600');
+        playIcon.classList.add('animate-spin');
+        playIcon.innerHTML = SPINNER_SVG;
+        btnLabel.textContent = 'SINTONIZANDO SEÑAL...';
+
+        liveDot.className = 'relative inline-flex rounded-full h-3 w-3 bg-amber-400';
+        livePing.classList.add('hidden');
+        liveText.textContent = 'ESTABLECIENDO CONEXIÓN...';
+        liveText.className = 'text-amber-400 text-xs font-bold tracking-widest';
+
+        uxHint.textContent = 'Iniciando transmisión en vivo, por favor espera...';
+        uxHint.classList.remove('hidden');
+
+        // Si tarda más de 4s (despertando servidor Render)
+        slowNetworkTimer1 = setTimeout(() => {
+          if (!isConnecting) return;
+          btnLabel.textContent = 'CONECTANDO SERVIDOR...';
+          uxHint.textContent = 'Despertando cabina digital (puede tardar ~20s la primera vez)...';
+        }, 4000);
+
+        // Si tarda más de 12s (red móvil lenta)
+        slowNetworkTimer2 = setTimeout(() => {
+          if (!isConnecting) return;
+          btnLabel.textContent = 'ESTABILIZANDO AUDIO...';
+          uxHint.textContent = 'Conexión un poco lenta, ya casi entra la señal en vivo...';
+        }, 12000);
+      }
 
       function setUIPlaying() {
+        isConnecting = false;
         isPlaying = true;
+        clearConnectionTimers();
+
+        playBtn.disabled = false;
+        playBtn.classList.remove('bg-amber-600');
+        playBtn.classList.add('bg-[#2AA4D9]');
+        playIcon.classList.remove('animate-spin');
+        playIcon.innerHTML = PAUSE_SVG;
         btnLabel.textContent = 'PAUSAR RADIO';
-        playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+
         liveDot.className = 'relative inline-flex rounded-full h-3 w-3 bg-red-500';
         livePing.classList.remove('hidden');
         liveText.textContent = 'SONANDO EN VIVO';
@@ -90,9 +153,17 @@
       }
 
       function setUIPaused(statusLabel = 'EN PAUSA') {
+        isConnecting = false;
         isPlaying = false;
+        clearConnectionTimers();
+
+        playBtn.disabled = false;
+        playBtn.classList.remove('bg-amber-600');
+        playBtn.classList.add('bg-[#2AA4D9]');
+        playIcon.classList.remove('animate-spin');
+        playIcon.innerHTML = PLAY_SVG;
         btnLabel.textContent = 'ESCUCHAR EN VIVO';
-        playIcon.innerHTML = '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.3-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>';
+
         liveDot.className = 'relative inline-flex rounded-full h-3 w-3 bg-gray-500';
         livePing.classList.add('hidden');
         liveText.textContent = statusLabel;
@@ -100,10 +171,10 @@
       }
 
       function toggleRadio() {
+        if (isConnecting) return;
+
         if (!isPlaying) {
-          btnLabel.textContent = 'CONECTANDO...';
-          liveText.textContent = 'CONECTANDO SEÑAL...';
-          // Parámetro único evita caché del navegador y fuerza señal en vivo
+          setUIConnecting();
           audio.src = `${STREAM_BASE}/?t=${Date.now()}`;
           audio.load();
 
@@ -113,12 +184,13 @@
           }).catch((err) => {
             console.error('Error al reproducir:', err);
             setUIPaused('SIN SEÑAL EN CABINA');
-            alert('No se pudo conectar con la transmisión. Verifica que Mixxx esté al aire.');
+            uxHint.textContent = 'No se pudo conectar. Verifica tu internet o si cabina está al aire.';
+            uxHint.classList.remove('hidden');
           });
         } else {
           audio.pause();
           audio.removeAttribute('src');
-          audio.load(); // Corta la descarga del stream para liberar el slot de oyente
+          audio.load();
           setUIPaused('EN PAUSA');
           setTimeout(updateListeners, 800);
         }
@@ -128,15 +200,15 @@
         try {
           const res = await fetch(`${STREAM_BASE}/status`);
           const data = await res.json();
-          const count = data.oyentes_activos ?? 0;
-          listenersCount.textContent = count === 1
-            ? '1 oyente escuchando ahora'
-            : `${count} oyentes escuchando ahora`;
+          const realCount = Number(data.oyentes_activos) || 0;
+          const totalDisplay = BASE_LISTENERS + realCount;
+          listenersCount.textContent = `${totalDisplay} oyentes escuchando ahora`;
         } catch {
-          listenersCount.textContent = 'Radio en línea';
+          listenersCount.textContent = `${BASE_LISTENERS} oyentes escuchando ahora`;
         }
       }
 
+      // Despierta el servidor Render apenas carga la web y actualiza oyentes cada 10s
       updateListeners();
       setInterval(updateListeners, 10000);
     </script>
